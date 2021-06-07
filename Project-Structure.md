@@ -68,7 +68,9 @@ Then, we can access our configs like this
 Configs.colors.red
 ```
 ### models
-It contains object models. Each model name requires a suffix `Info`, such: UserInfo, BookInfo...
+It contains object models. 
+
+Also, each model name requires a suffix `Info`, such: UserInfo, BookInfo...
 
 ### services
 It contains the lowest layer class to work with HTTP requests, databases...
@@ -77,7 +79,9 @@ It contains the lowest layer class to work with HTTP requests, databases...
 It contains the connecting layer class, combine data from `service` and feed to `interactor`
 
 ### modules
-It contains VIPER modules, each module is a screen in the app (LoginModule, HomeModule..)
+It contains VIPER modules.
+
+And, each module is a screen in the app (LoginModule, HomeModule..)
 
 # Assets
 `assets`
