@@ -25,31 +25,28 @@ Widget build(BuildContext context) {
   return HomeModule()
 }
 ```
-# A module
+# How to create a module
 
 ## View
 
 It requires 3 parts
 
-**View Delegate**
-
 ```dart
+// Delegate
 abstract class AViewDelegate {
   void aButtonDidTap()
 
   void aTextFieldDidChange(String text)
 }
-```
-**View Interface**
-```dart
+
+// Interface
 abstract class AView extends View<AViewDelegate> {
   static const viewKey = Key("view");
 
   void toggleAButtonHidden(bool isHidden);
 }
-```
-**View Implements**
-```dart
+
+// Implements
 class AViewImpl extends StatefulWidget {
   const AViewImpl() : super(key: AView.viewKey);
 
@@ -63,7 +60,9 @@ class _AViewImplState
 }
 ```
 
-To respond and update UI when a View Interface function is called, we use a [BehaviourSubject](https://pub.dev/documentation/rxdart/latest/rx/BehaviorSubject-class.html)
+### How's UI updated?
+By adding event into [BehaviourSubject](https://pub.dev/documentation/rxdart/latest/rx/BehaviorSubject-class.html) each time a View Interface function is called, we listen to this subject to update the UI
+
 ```dart
 // _AViewImplState
 final aButtonHidden = BehaviourSubject<bool>()
@@ -71,10 +70,7 @@ final aButtonHidden = BehaviourSubject<bool>()
 void toggleAButtonHidden(bool isHidden) {
   aButtonHidden.add(isHidden)     
 }
-```
-Then we listen to this subject emits and update UI
-```dart
-// _AViewImplState
+
 @override
 Widget build(BuildContext context) {
   return Center(
