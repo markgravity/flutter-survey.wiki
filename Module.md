@@ -3,7 +3,7 @@
 
 The module is known as a feature, such: Login, Forget Password... and it's located at `lib/module`. 
 
-Each module will contain: `View`, `Interactor`, `Presenter` & `Router` follow the definition of VIPER architecture and `Module`.
+Each module contains: `View`, `Interactor`, `Presenter` & `Router` follow the definition of VIPER architecture and `Module`.
 
 ### What is `Module`? 
 `Module` is a `StatelessWidget` with 3 missions
