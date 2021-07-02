@@ -51,6 +51,8 @@ class LandingViewImplState
   void initState() {
     super.initState();
     stateDidInit.add(null);
+
+    // Listen for AnimationStatus.completed
     _animationController.addStatusListener((status) {
       if (status != AnimationStatus.completed) return;
       _animationDidFinish.add(null);
